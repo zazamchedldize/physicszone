@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d17">
+<meta name="description" content="აზროვნების სივრცე — ფიზიკის სასწავლო პლატფორმა. ფიზიკის წესები, ფორმულები და ამოცანები ერთ სივრცეში.">
+<title>აზროვნების სივრცე — ფიზიკის სასწავლო პლატფორმა</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%234e9dff'/%3E%3Cstop offset='1' stop-color='%238e76ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='25' fill='%230d1728'/%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='5'%3E%3Cellipse cx='50' cy='50' rx='35' ry='14'/%3E%3Cellipse cx='50' cy='50' rx='35' ry='14' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='35' ry='14' transform='rotate(120 50 50)'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='7' fill='%236fe5d3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-home">
+<header class="topbar"><div class="wrap topbar-inner"><div class="brand"><span class="brand-mark">⚛&#xFE0E;</span><span>აზროვნების <span class="gradient">სივრცე</span></span></div><button class="menu-btn" id="menuBtn" type="button" aria-label="მენიუ" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button><nav class="nav" id="mainNav"><button data-scroll="home">მთავარი</button><button data-scroll="library">მასალები</button><button data-filter="rule">ფიზიკის წესები</button><button data-filter="problem">ამოცანები</button><button id="adminOpen" class="primary">ადმინისტრატორი</button></nav></div></header>
+<main id="home" class="wrap"><section class="hero"><div><span class="eyebrow"><span class="pulse"></span> ფიზიკა უფრო მარტივად</span><h1>აღმოაჩინე ფიზიკის <span class="gradient">სამყარო.</span></h1><p>შეისწავლე ფიზიკის კანონები, გაეცანი მნიშვნელოვან ფორმულებს და ივარჯიშე სხვადასხვა სირთულის ამოცანებზე — ყველაფერი ერთ სივრცეში.</p><div class="hero-actions"><button class="primary" id="exploreBtn">მასალების ნახვა&nbsp; ↗</button><button class="secondary" id="rulesBtn">ფიზიკის წესები</button></div></div><div class="orbit-card"><span class="orb"></span><div class="atom">⚛&#xFE0E;</div><div class="orbit-label">SCIENCE · KNOWLEDGE · DISCOVERY</div></div></section>
+<section class="stats"><div class="stat"><strong id="totalCount">—</strong><span>სულ მასალა</span></div><div class="stat"><strong id="ruleCount">—</strong><span>ფიზიკის წესი</span></div><div class="stat"><strong id="problemCount">—</strong><span>ამოცანა</span></div></section>
+<section class="section" id="library"><div class="section-head"><div><h2>სასწავლო ბიბლიოთეკა</h2><p>იპოვე საჭირო წესი ან ამოცანა რამდენიმე წამში.</p></div><div class="tabs"><button class="tab active" data-kind="all">ყველა</button><button class="tab" data-kind="rule">წესები</button><button class="tab" data-kind="problem">ამოცანები</button></div></div><div class="tools"><input class="search" id="searchInput" type="search" placeholder="მოძებნე სათაური, თემა ან წიგნი..."><select class="filter" id="topicFilter"><option value="">ყველა თემა</option></select></div><div class="cards" id="materialsGrid"><div class="empty"><b>მასალები იტვირთება...</b>გთხოვ, მოიცადე რამდენიმე წამი.</div></div></section></main>
+<footer class="wrap footer"><span>© 2026 აზროვნების სივრცე — ფიზიკის სასწავლო პლატფორმა</span><span>შექმნილია ცოდნის გასაზიარებლად.</span></footer>
+<div class="modal-backdrop" id="detailModal"><div class="modal"><div class="modal-head"><h2 id="detailTitle">მასალის დასახელება</h2><button class="close" data-close="detailModal" aria-label="დახურვა">×</button></div><div id="detailBody"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const SUPABASE_URL = "https://jjsrwtsiywomjfgtutxx.supabase.co"
+const SUPABASE_KEY = "sb_publishable_j3abmgITTCdjxo2VsAVRpg_39u1GNx5"
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)
+const cleanNumber = value => String(value ?? "").replace(/^\s*(№\s*)+/,"")
+let materials = []
+let activeKind = "all"
+const $ = id => document.getElementById(id)
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g,char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]))
+const openModal = id => {$(id).classList.add("show");document.body.classList.add("modal-open")}
+const closeModal = id => {$(id).classList.remove("show");document.body.classList.remove("modal-open")}
+function setMenu(open){$("mainNav").classList.toggle("open",open);$("menuBtn").setAttribute("aria-expanded",String(open))}
+function showToast(message){$("toast").textContent=message;$("toast").classList.add("show");setTimeout(() => $("toast").classList.remove("show"),2600)}
+async function loadMaterials(){const {data,error}=await db.from("materials").select("*").order("created_at",{ascending:false});if(error){$("materialsGrid").innerHTML='<div class="empty"><b>მასალების ჩატვირთვა ვერ მოხერხდა</b>შეამოწმე Supabase-ის ცხრილი და კავშირი.</div>';console.error(error);return}materials=data||[];renderMaterials();updateStats();updateTopics()}
+function updateStats(){$("totalCount").textContent=materials.length;$("ruleCount").textContent=materials.filter(item=>item.type==="rule").length;$("problemCount").textContent=materials.filter(item=>item.type==="problem").length}
+function updateTopics(){const current=$("topicFilter").value;const topics=[...new Set(materials.map(item=>item.topic).filter(Boolean))].sort();$("topicFilter").innerHTML='<option value="">ყველა თემა</option>'+topics.map(topic=>`<option value="${escapeHTML(topic)}">${escapeHTML(topic)}</option>`).join("");$("topicFilter").value=topics.includes(current)?current:""}
+function renderMaterials(){const search=$("searchInput").value.trim().toLowerCase();const topic=$("topicFilter").value;const filtered=materials.filter(item=>{const matchesKind=activeKind==="all"||item.type===activeKind;const haystack=[item.title,item.content,item.topic,item.book_name,item.problem_number].join(" ").toLowerCase();return matchesKind&&(!search||haystack.includes(search))&&(!topic||item.topic===topic)});if(!filtered.length){$("materialsGrid").innerHTML='<div class="empty"><b>მასალა ჯერ არ მოიძებნა</b>სცადე სხვა საძიებო სიტყვა ან მოგვიანებით დაბრუნდი.</div>';return}$("materialsGrid").innerHTML=filtered.map(item=>{const isRule=item.type==="rule";const number=cleanNumber(item.problem_number);const meta=isRule?(item.formula||""):[item.book_name,number&&"№"+number].filter(Boolean).join(" · ")||"ფიზიკის ამოცანა";return `<article class="material"><div class="material-top"><span class="tag ${isRule?"":"problem"}">${isRule?"ფიზიკის წესი":"ამოცანა"}</span><span class="topic-label">${escapeHTML(item.topic||"ზოგადი")}</span></div><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.content)}</p><div class="material-foot"><span>${escapeHTML(meta)}</span><button class="text-btn" data-view="${item.id}">გახსნა ↗</button></div></article>`}).join("");document.querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>showDetails(button.dataset.view)))}
+function showDetails(id){const item=materials.find(material=>String(material.id)===String(id));if(!item)return;const isRule=item.type==="rule";$("detailTitle").textContent=item.title;let html=`<div class="detail-meta">${isRule?"ფიზიკის წესი":"ამოცანა"}${item.topic?" · "+escapeHTML(item.topic):""}${item.book_name?" · "+escapeHTML(item.book_name):""}${item.problem_number?" · №"+escapeHTML(cleanNumber(item.problem_number)):""}</div>`;html+=`<div class="detail-content">${escapeHTML(item.content)}</div>`;if(item.formula)html+=`<div class="formula">${escapeHTML(item.formula)}</div>`;if(!isRule&&(item.solution||item.final_answer)){html+=`<button class="primary reveal-btn" id="revealAnswerBtn" type="button">პასუხის ნახვა</button><div class="answer-box hidden" id="revealedAnswer"><h3>ამონახსნი და პასუხი</h3>${item.solution?`<div class="answer-text">${escapeHTML(item.solution)}</div>`:""}${item.final_answer?`<div class="final-answer"><b>საბოლოო პასუხი:</b> ${escapeHTML(item.final_answer)}</div>`:""}</div>`}$("detailBody").innerHTML=html;const revealButton=$("revealAnswerBtn");if(revealButton)revealButton.addEventListener("click",()=>{$("revealedAnswer").classList.remove("hidden");revealButton.classList.add("hidden")});openModal("detailModal")}
+function setKind(kind){activeKind=kind;document.querySelectorAll("[data-kind]").forEach(button=>button.classList.toggle("active",button.dataset.kind===kind));renderMaterials()}
+$("adminOpen").addEventListener("click",()=>{window.location.href="admin.html"})
+$("exploreBtn").addEventListener("click",()=>$("library").scrollIntoView({behavior:"smooth"}))
+$("rulesBtn").addEventListener("click",()=>{setKind("rule");$("library").scrollIntoView({behavior:"smooth"})})
+document.querySelectorAll("[data-scroll]").forEach(button=>button.addEventListener("click",()=>$(button.dataset.scroll).scrollIntoView({behavior:"smooth"})))
+document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{setKind(button.dataset.filter);$("library").scrollIntoView({behavior:"smooth"})}))
+document.querySelectorAll("[data-kind]").forEach(button=>button.addEventListener("click",()=>setKind(button.dataset.kind)))
+$("searchInput").addEventListener("input",renderMaterials)
+$("topicFilter").addEventListener("change",renderMaterials)
+document.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>closeModal(button.dataset.close)))
+document.querySelectorAll(".modal-backdrop").forEach(backdrop=>backdrop.addEventListener("click",event=>{if(event.target===backdrop)closeModal(backdrop.id)}))
+document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeModal("detailModal");setMenu(false)}})
+$("menuBtn").addEventListener("click",()=>setMenu(!$("mainNav").classList.contains("open")))
+$("mainNav").addEventListener("click",event=>{if(event.target.closest("button"))setMenu(false)})
+document.addEventListener("click",event=>{if(!event.target.closest(".topbar"))setMenu(false)})
+loadMaterials()
+</script>
+</body>
+</html>
