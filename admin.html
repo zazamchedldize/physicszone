@@ -26,6 +26,11 @@
 </main></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
+  if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js")
+  })
+}
 const SUPABASE_URL="https://jjsrwtsiywomjfgtutxx.supabase.co"
 const SUPABASE_KEY="sb_publishable_j3abmgITTCdjxo2VsAVRpg_39u1GNx5"
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)
