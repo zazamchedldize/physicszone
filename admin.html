@@ -18,15 +18,24 @@
 <body class="page-admin">
 <header class="topbar"><div class="shell top-inner"><div class="brand"><span class="brand-icon">⚛&#xFE0E;</span><span>აზროვნების <span class="gradient">სივრცე</span></span></div><div class="top-actions"><a class="link-btn" href="index.html">← <span class="long">მთავარ გვერდზე</span><span class="short">მთავარი</span></a><button id="topLogout" class="btn-danger hidden">გამოსვლა</button></div></div></header>
 <div id="loginView" class="shell login-wrap"><section class="login-card"><span class="admin-chip">● დაცული ადმინისტრაცია</span><h1 class="login-title">ადმინისტრატორის შესვლა</h1><p>შედი თეკლა შველიძის ადმინისტრატორის ანგარიშით. წვდომა მოწმდება Supabase-ის მეშვეობით.</p><form id="loginForm"><div class="field"><label for="loginEmail">ელფოსტა</label><input id="loginEmail" type="email" required autocomplete="username" placeholder="ელფოსტა"></div><div class="field"><label for="loginPassword">პაროლი</label><input id="loginPassword" type="password" required autocomplete="current-password" placeholder="პაროლი"></div><button class="btn-primary btn-block" id="loginButton" type="submit">შესვლა</button></form><div class="notice">მხოლოდ მონაცემთა ბაზაში ადმინისტრატორად დამატებულ ანგარიშებს აქვთ მართვის უფლება.</div></section></div>
-<div id="adminView" class="shell layout hidden"><aside class="sidebar"><div class="side-label">ADMINISTRATION</div><button class="side-btn active" data-panel="dashboard"><span class="symbol">▦</span>მიმოხილვა</button><button class="side-btn" data-panel="add"><span class="symbol">＋</span>მასალის დამატება</button><button class="side-btn" data-panel="manage"><span class="symbol">☷</span>მასალების მართვა</button><div class="side-bottom"><button class="side-btn" id="sideLogout"><span class="symbol">↪</span>გამოსვლა</button></div></aside>
+<div id="adminView" class="shell layout hidden"><aside class="sidebar"><div class="side-label">ADMINISTRATION</div><button class="side-btn active" data-panel="dashboard"><span class="symbol">▦</span>მიმოხილვა</button><button class="side-btn" data-panel="topics"><span class="symbol">⚛&#xFE0E;</span>თემები და კანონები</button><button class="side-btn" data-panel="add"><span class="symbol">＋</span>ამოცანის დამატება</button><button class="side-btn" data-panel="manage"><span class="symbol">☷</span>ამოცანების მართვა</button><div class="side-bottom"><button class="side-btn" id="sideLogout"><span class="symbol">↪</span>გამოსვლა</button></div></aside>
 <main class="main"><div class="welcome"><div><h1 id="welcomeTitle">ადმინისტრაციის პანელი</h1><p id="welcomeText">მართე სასწავლო ბიბლიოთეკის მასალები ერთ სივრცეში.</p></div><span class="admin-chip">● ადმინისტრატორი</span></div>
-<div id="dashboardPanel"><div class="stats"><div class="stat"><small>სულ მასალა</small><strong id="totalCount">—</strong></div><div class="stat"><small>ფიზიკის წესი</small><strong id="ruleCount">—</strong></div><div class="stat"><small>ამოცანა</small><strong id="problemCount">—</strong></div></div><section class="content-card"><div class="panel-head"><div><h2>სწრაფი მოქმედებები</h2><p class="subtext">აირჩიე, რისი გაკეთება გსურს.</p></div></div><div class="actions"><button class="btn-primary" data-go="add">＋ ახალი მასალის დამატება</button><button class="btn" data-go="manage">მასალების მართვა</button></div></section></div>
-<section id="addPanel" class="content-card hidden"><div class="panel-head"><div><h2 id="formHeading">ახალი მასალის დამატება</h2><p class="subtext">შეავსე ველები და შეინახე მასალა ბიბლიოთეკაში.</p></div></div><form id="materialForm"><input type="hidden" id="editId"><div class="form-grid"><div class="field"><label for="materialType">მასალის ტიპი</label><select id="materialType"><option value="rule">ფიზიკის წესი</option><option value="problem">ამოცანა</option></select></div><div class="field"><label for="materialTopic">თემა</label><input id="materialTopic" placeholder="მაგ. მექანიკა, ელექტრობა"></div><div class="field full"><label for="materialTitle">სათაური</label><input id="materialTitle" required placeholder="მასალის დასახელება"></div><div class="field full"><label for="materialContent">პირობა / განმარტება</label><textarea id="materialContent" required placeholder="ჩაწერე წესის განმარტება ან ამოცანის პირობა..."></textarea></div><div class="field full" id="formulaField"><label for="materialFormula">ფორმულა (არასავალდებულო)</label><input id="materialFormula" placeholder="მაგ. F = m · a"></div><div class="field" id="bookField"><label for="bookName">წიგნის დასახელება</label><input id="bookName" placeholder="წიგნის სახელი"></div><div class="field" id="numberField"><label for="problemNumber">ამოცანის ნომერი</label><input id="problemNumber" placeholder="მაგ. №125"></div><div class="field full" id="solutionField"><label for="materialSolution">ამონახსნი</label><textarea id="materialSolution" placeholder="ამოცანის სრული ამონახსნი..."></textarea></div><div class="field full" id="answerField"><label for="finalAnswer">საბოლოო პასუხი</label><input id="finalAnswer" placeholder="მაგ. 20 მ/წმ"></div></div><div class="actions"><button class="btn-primary" type="submit" id="saveBtn">მასალის შენახვა</button><button class="btn hidden" type="button" id="cancelEdit">გაუქმება</button></div></form></section>
-<section id="managePanel" class="content-card hidden"><div class="panel-head"><div><h2>მასალების მართვა</h2><p class="subtext">შეგიძლია შეცვალო ან წაშალო უკვე დამატებული მასალა.</p></div></div><div class="list-tools"><input id="adminSearch" type="search" placeholder="მასალის ძიება..."></div><div class="material-list" id="adminList"><div class="empty">მასალები იტვირთება...</div></div></section>
+<div id="dashboardPanel"><div class="stats"><div class="stat"><small>ფიზიკის თემა</small><strong id="topicCount">—</strong></div><div class="stat"><small>კანონი</small><strong id="lawCount">—</strong></div><div class="stat"><small>ამოცანა</small><strong id="problemCount">—</strong></div></div><section class="content-card"><div class="panel-head"><div><h2>სწრაფი მოქმედებები</h2><p class="subtext">აირჩიე, რისი გაკეთება გსურს.</p></div></div><div class="actions"><button class="btn-primary" id="quickAddTopic" type="button">＋ ახალი თემა</button><button class="btn" data-go="topics" type="button">თემები და კანონები</button><button class="btn" data-go="add" type="button">＋ ახალი ამოცანა</button><button class="btn" data-go="manage" type="button">ამოცანების მართვა</button></div></section></div>
+
+<section id="topicsPanel" class="content-card hidden"><div class="panel-head"><div><h2>თემები და კანონები</h2><p class="subtext">თემაში შეგიძლია დაამატო შეუზღუდავი რაოდენობის კანონი. თემის წაშლისას მისი კანონებიც იშლება.</p></div><button class="btn-primary" id="addTopicBtn" type="button">＋ ახალი თემა</button></div><div class="list-tools"><input id="topicSearch" type="search" placeholder="თემის ან კანონის ძიება..."></div><div class="topic-list" id="topicsList"><div class="empty">თემები იტვირთება...</div></div></section>
+
+<section id="addPanel" class="content-card hidden"><div class="panel-head"><div><h2 id="formHeading">ახალი ამოცანის დამატება</h2><p class="subtext">შეავსე ველები და შეინახე ამოცანა ბიბლიოთეკაში.</p></div></div><form id="materialForm"><input type="hidden" id="editId"><div class="form-grid"><div class="field full"><label for="materialTopic">თემა</label><input id="materialTopic" list="topicOptions" placeholder="მაგ. მექანიკა, ელექტრობა"><datalist id="topicOptions"></datalist></div><div class="field full"><label for="materialTitle">სათაური</label><input id="materialTitle" required placeholder="ამოცანის დასახელება"></div><div class="field full"><label for="materialContent">პირობა</label><textarea id="materialContent" required placeholder="ჩაწერე ამოცანის პირობა..."></textarea></div><div class="field"><label for="bookName">წიგნის დასახელება</label><input id="bookName" placeholder="წიგნის სახელი"></div><div class="field"><label for="problemNumber">ამოცანის ნომერი</label><input id="problemNumber" placeholder="მაგ. №125"></div><div class="field full"><label for="materialSolution">ამონახსნი</label><textarea id="materialSolution" placeholder="ამოცანის სრული ამონახსნი..."></textarea></div><div class="field full"><label for="finalAnswer">საბოლოო პასუხი</label><input id="finalAnswer" placeholder="მაგ. 20 მ/წმ"></div></div><div class="actions"><button class="btn-primary" type="submit" id="saveBtn">ამოცანის შენახვა</button><button class="btn hidden" type="button" id="cancelEdit">გაუქმება</button></div></form></section>
+
+<section id="managePanel" class="content-card hidden"><div class="panel-head"><div><h2>ამოცანების მართვა</h2><p class="subtext">შეგიძლია შეცვალო ან წაშალო უკვე დამატებული ამოცანა.</p></div></div><div class="list-tools"><input id="adminSearch" type="search" placeholder="ამოცანის ძიება..."></div><div class="material-list" id="adminList"><div class="empty">ამოცანები იტვირთება...</div></div></section>
 </main></div>
+
+<div class="modal-backdrop" id="topicModal"><div class="modal"><div class="modal-head"><h2 id="topicModalTitle">ახალი თემა</h2><button class="close" type="button" data-close="topicModal" aria-label="დახურვა">×</button></div><form id="topicForm"><input type="hidden" id="topicId"><div class="field"><label for="topicTitle">თემის სახელი</label><input id="topicTitle" required maxlength="200" placeholder="მაგ. ნიუტონის კანონები" autocomplete="off"></div><div class="actions"><button class="btn-primary" type="submit" id="topicSaveBtn">შენახვა</button><button class="btn" type="button" data-close="topicModal">გაუქმება</button></div></form></div></div>
+
+<div class="modal-backdrop" id="lawModal"><div class="modal"><div class="modal-head"><h2 id="lawModalTitle">ახალი კანონი</h2><button class="close" type="button" data-close="lawModal" aria-label="დახურვა">×</button></div><form id="lawForm"><input type="hidden" id="lawId"><input type="hidden" id="lawTopicId"><div class="field"><label for="lawTitle">კანონის დასახელება</label><input id="lawTitle" required placeholder="მაგ. I კანონი — ინერციის კანონი" autocomplete="off"></div><div class="field"><label for="lawText">განმარტება</label><textarea id="lawText" required placeholder="ჩაწერე კანონის სრული განმარტება..."></textarea></div><div class="field"><label for="lawFormula">ფორმულა (არასავალდებულო)</label><input id="lawFormula" placeholder="მაგ. F = m · a" autocomplete="off"></div><div class="field"><label for="lawOrder">რიგითობა</label><input id="lawOrder" type="number" step="1" inputmode="numeric" placeholder="ავტომატურად"><div class="hint">მცირე რიცხვი თემაში უფრო ზემოთ გამოჩნდება.</div></div><div class="actions"><button class="btn-primary" type="submit" id="lawSaveBtn">შენახვა</button><button class="btn" type="button" data-close="lawModal">გაუქმება</button></div></form></div></div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-  if ("serviceWorker" in navigator) {
+if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("/service-worker.js")
   })
@@ -35,34 +44,187 @@ const SUPABASE_URL="https://jjsrwtsiywomjfgtutxx.supabase.co"
 const SUPABASE_KEY="sb_publishable_j3abmgITTCdjxo2VsAVRpg_39u1GNx5"
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)
 const cleanNumber=value => String(value ?? "").replace(/^\s*(№\s*)+/,"")
-let materials=[]
+let materials=[]   // materials ცხრილი (ამოცანები)
+let topics=[]      // physics_topics
+let laws=[]        // physics_laws
 let currentUser=null
+const expanded=new Set()
 const $=id=>document.getElementById(id)
 const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]))
+const byId=(list,id)=>list.find(item=>String(item.id)===String(id))
+const lawsOf=topicId=>laws.filter(law=>String(law.topic_id)===String(topicId))
+const problemsList=()=>materials.filter(item=>item.type==="problem")
+const shorten=(value,max=110)=>{const text=String(value??"").replace(/\s+/g," ").trim();return text.length>max?text.slice(0,max)+"…":text}
+const openModal=id=>{$(id).classList.add("show");document.body.classList.add("modal-open")}
+const closeModal=id=>{$(id).classList.remove("show");if(!document.querySelector(".modal-backdrop.show"))document.body.classList.remove("modal-open")}
 function toast(message){$("toast").textContent=message;$("toast").classList.add("show");setTimeout(() => $("toast").classList.remove("show"),2700)}
+
+/* ---------- ავტორიზაცია (უცვლელი ლოგიკა) ---------- */
 async function checkAdmin(){const {data:sessionData,error:sessionError}=await db.auth.getSession();if(sessionError||!sessionData.session)return false;const {data,error}=await db.rpc("is_admin");if(error){console.error(error);return false}return data===true}
-function showAdmin(user){currentUser=user;$("loginView").classList.add("hidden");$("adminView").classList.remove("hidden");$("topLogout").classList.remove("hidden");$("welcomeText").textContent=`შესული ხარ ანგარიშით: ${user.email||"ადმინისტრატორი"}`;loadMaterials()}
-function showLogin(){$("adminView").classList.add("hidden");$("loginView").classList.remove("hidden");$("topLogout").classList.add("hidden");currentUser=null}
-function setPanel(name){["dashboard","add","manage"].forEach(panel=>$(panel+"Panel").classList.toggle("hidden",panel!==name));document.querySelectorAll("[data-panel]").forEach(button=>button.classList.toggle("active",button.dataset.panel===name));if(name==="manage")renderAdminList();if(name==="add")$("materialTitle").focus();if(window.innerWidth<=850)window.scrollTo({top:0,behavior:"smooth"})}
-async function loadMaterials(){const {data,error}=await db.from("materials").select("*").order("created_at",{ascending:false});if(error){console.error(error);toast("მასალების ჩატვირთვა ვერ მოხერხდა.");return}materials=data||[];updateStats();renderAdminList()}
-function updateStats(){$("totalCount").textContent=materials.length;$("ruleCount").textContent=materials.filter(item=>item.type==="rule").length;$("problemCount").textContent=materials.filter(item=>item.type==="problem").length}
-function updateTypeFields(){const isProblem=$("materialType").value==="problem";["bookField","numberField","solutionField","answerField"].forEach(id=>$(id).classList.toggle("hidden",!isProblem));$("formulaField").classList.toggle("hidden",isProblem)}
-function resetForm(){$("materialForm").reset();$("editId").value="";$("formHeading").textContent="ახალი მასალის დამატება";$("saveBtn").textContent="მასალის შენახვა";$("cancelEdit").classList.add("hidden");updateTypeFields()}
-function renderAdminList(){const search=$("adminSearch").value.trim().toLowerCase();const filtered=materials.filter(item=>[item.title,item.topic,item.content,item.book_name,item.problem_number].join(" ").toLowerCase().includes(search));if(!filtered.length){$("adminList").innerHTML='<div class="empty">'+(materials.length?"შესაბამისი მასალა ვერ მოიძებნა.":"ჯერ მასალა არ დამატებულა.")+'</div>';return}$("adminList").innerHTML=filtered.map(item=>`<article class="item-row"><div class="item-info"><b>${escapeHTML(item.title)}</b><small>${item.type==="rule"?"ფიზიკის წესი":"ამოცანა"} · ${escapeHTML(item.topic||"ზოგადი")}${item.book_name?" · "+escapeHTML(item.book_name):""}${item.problem_number?" · №"+escapeHTML(cleanNumber(item.problem_number)):""}</small></div><div class="item-actions"><button class="small-btn" data-edit="${item.id}">რედაქტირება</button><button class="small-btn delete" data-delete="${item.id}">წაშლა</button></div></article>`).join("");document.querySelectorAll("[data-edit]").forEach(button=>button.addEventListener("click",()=>editMaterial(button.dataset.edit)));document.querySelectorAll("[data-delete]").forEach(button=>button.addEventListener("click",()=>deleteMaterial(button.dataset.delete)))}
-function editMaterial(id){const item=materials.find(material=>String(material.id)===String(id));if(!item)return;$("editId").value=item.id;$("materialType").value=item.type;$("materialTopic").value=item.topic||"";$("materialTitle").value=item.title||"";$("materialContent").value=item.content||"";$("materialFormula").value=item.formula||"";$("bookName").value=item.book_name||"";$("problemNumber").value=item.problem_number||"";$("materialSolution").value=item.solution||"";$("finalAnswer").value=item.final_answer||"";$("formHeading").textContent="მასალის რედაქტირება";$("saveBtn").textContent="ცვლილებების შენახვა";$("cancelEdit").classList.remove("hidden");updateTypeFields();setPanel("add");window.scrollTo({top:0,behavior:"smooth"})}
-async function deleteMaterial(id){if(!confirm("ნამდვილად გსურს ამ მასალის წაშლა?"))return;const {error}=await db.from("materials").delete().eq("id",id);if(error){console.error(error);toast("წაშლა ვერ მოხერხდა.");return}toast("მასალა წაიშალა.");await loadMaterials()}
+async function requireAdmin(){if(await checkAdmin())return true;toast("ადმინისტრატორის უფლება ვერ დადასტურდა. ხელახლა შედი.");showLogin();return false}
+function showAdmin(user){currentUser=user;$("loginView").classList.add("hidden");$("adminView").classList.remove("hidden");$("topLogout").classList.remove("hidden");$("welcomeText").textContent=`შესული ხარ ანგარიშით: ${user.email||"ადმინისტრატორი"}`;loadData()}
+function showLogin(){["topicModal","lawModal"].forEach(closeModal);$("adminView").classList.add("hidden");$("loginView").classList.remove("hidden");$("topLogout").classList.add("hidden");currentUser=null}
+function setPanel(name){["dashboard","topics","add","manage"].forEach(panel=>$(panel+"Panel").classList.toggle("hidden",panel!==name));document.querySelectorAll("[data-panel]").forEach(button=>button.classList.toggle("active",button.dataset.panel===name));if(name==="manage")renderAdminList();if(name==="topics")renderTopics();if(name==="add")$("materialTitle").focus();if(window.innerWidth<=850)window.scrollTo({top:0,behavior:"smooth"})}
+
+/* ---------- მონაცემების ჩატვირთვა ---------- */
+async function loadData(){
+  try{
+    const [t,l,m]=await Promise.all([
+      db.from("physics_topics").select("*").order("created_at",{ascending:true}),
+      db.from("physics_laws").select("*").order("sort_order",{ascending:true}).order("created_at",{ascending:true}),
+      db.from("materials").select("*").order("created_at",{ascending:false})
+    ])
+    if(t.error||l.error){console.error(t.error||l.error);toast("თემებისა და კანონების ჩატვირთვა ვერ მოხერხდა.")}else{topics=t.data||[];laws=l.data||[]}
+    if(m.error){console.error(m.error);toast("ამოცანების ჩატვირთვა ვერ მოხერხდა.")}else{materials=m.data||[]}
+  }catch(err){console.error(err);toast("მონაცემების ჩატვირთვა ვერ მოხერხდა.")}
+  updateStats();updateTopicOptions();renderTopics();renderAdminList()
+}
+function updateStats(){$("topicCount").textContent=topics.length;$("lawCount").textContent=laws.length;$("problemCount").textContent=problemsList().length}
+function updateTopicOptions(){$("topicOptions").innerHTML=topics.map(topic=>`<option value="${escapeHTML(topic.title)}"></option>`).join("")}
+
+/* ---------- თემები და კანონები ---------- */
+function renderTopics(){
+  const list=$("topicsList")
+  const search=$("topicSearch").value.trim().toLowerCase()
+  if(!topics.length){list.innerHTML='<div class="empty">ჯერ თემა არ დამატებულა. დააჭირე „＋ ახალი თემა“-ს.</div>';return}
+  const blocks=topics.map(topic=>{
+    const all=lawsOf(topic.id)
+    const topicMatch=!search||String(topic.title).toLowerCase().includes(search)
+    const matched=search?all.filter(law=>[law.title,law.rule_text,law.formula].join(" ").toLowerCase().includes(search)):all
+    if(search&&!topicMatch&&!matched.length)return ""
+    const shown=topicMatch?all:matched
+    const isOpen=expanded.has(String(topic.id))||!!search
+    const rows=shown.length?shown.map(law=>`<div class="item-row law-row"><div class="item-info"><b>${escapeHTML(law.title)}</b><small>${escapeHTML(shorten(law.rule_text))}${law.formula?" · "+escapeHTML(law.formula):""}</small></div><div class="item-actions"><button class="small-btn" type="button" data-edit-law="${escapeHTML(law.id)}">რედაქტირება</button><button class="small-btn delete" type="button" data-del-law="${escapeHTML(law.id)}">წაშლა</button></div></div>`).join(""):'<div class="law-empty">ამ თემაში კანონები ჯერ არ დამატებულა.</div>'
+    return `<article class="topic-block${isOpen?" open":""}"><div class="topic-head"><button class="topic-toggle" type="button" data-toggle="${escapeHTML(topic.id)}" aria-expanded="${isOpen}"><span class="chev">▶&#xFE0E;</span><span class="topic-name"><b>${escapeHTML(topic.title)}</b><small>${all.length} კანონი</small></span></button><div class="topic-actions"><button class="small-btn" type="button" data-add-law="${escapeHTML(topic.id)}">＋ კანონი</button><button class="small-btn" type="button" data-edit-topic="${escapeHTML(topic.id)}">გადარქმევა</button><button class="small-btn delete" type="button" data-del-topic="${escapeHTML(topic.id)}">წაშლა</button></div></div>${isOpen?`<div class="law-list">${rows}</div>`:""}</article>`
+  }).join("")
+  list.innerHTML=blocks||'<div class="empty">შესაბამისი თემა ან კანონი ვერ მოიძებნა.</div>'
+}
+
+function openTopicModal(topic){
+  $("topicForm").reset()
+  $("topicId").value=topic?topic.id:""
+  $("topicTitle").value=topic?topic.title:""
+  $("topicModalTitle").textContent=topic?"თემის სახელის შეცვლა":"ახალი თემა"
+  openModal("topicModal")
+  setTimeout(()=>$("topicTitle").focus(),50)
+}
+const nextOrder=topicId=>Math.max(0,...lawsOf(topicId).map(law=>Number(law.sort_order)||0))+1
+function openLawModal(law,topicId){
+  const topic=byId(topics,law?law.topic_id:topicId)
+  if(!topic){toast("თემა ვერ მოიძებნა. განაახლე გვერდი.");return}
+  $("lawForm").reset()
+  $("lawId").value=law?law.id:""
+  $("lawTopicId").value=topic.id
+  $("lawTitle").value=law?law.title||"":""
+  $("lawText").value=law?law.rule_text||"":""
+  $("lawFormula").value=law?law.formula||"":""
+  $("lawOrder").value=law?(law.sort_order??""):nextOrder(topic.id)
+  $("lawModalTitle").textContent=(law?"კანონის რედაქტირება":"ახალი კანონი")+" — "+topic.title
+  openModal("lawModal")
+  setTimeout(()=>$("lawTitle").focus(),50)
+}
+
+async function deleteTopic(id){
+  const topic=byId(topics,id);if(!topic)return
+  const count=lawsOf(id).length
+  const warning=count?`\n\nმასთან დაკავშირებული ${count} კანონიც წაიშლება.`:""
+  if(!confirm(`ნამდვილად გსურს თემის „${topic.title}“ წაშლა?${warning}`))return
+  if(!await requireAdmin())return
+  const {data,error}=await db.from("physics_topics").delete().eq("id",topic.id).select("id")
+  if(error||!data||!data.length){console.error(error);toast("თემის წაშლა ვერ მოხერხდა.");return}
+  expanded.delete(String(topic.id))
+  toast("თემა და მისი კანონები წაიშალა.")
+  await loadData()
+}
+async function deleteLaw(id){
+  const law=byId(laws,id);if(!law)return
+  if(!confirm(`ნამდვილად გსურს კანონის „${law.title}“ წაშლა?`))return
+  if(!await requireAdmin())return
+  const {data,error}=await db.from("physics_laws").delete().eq("id",law.id).select("id")
+  if(error||!data||!data.length){console.error(error);toast("კანონის წაშლა ვერ მოხერხდა.");return}
+  toast("კანონი წაიშალა.")
+  await loadData()
+}
+
+$("topicsList").addEventListener("click",event=>{
+  const target=event.target.closest("[data-toggle],[data-add-law],[data-edit-topic],[data-del-topic],[data-edit-law],[data-del-law]")
+  if(!target)return
+  if(target.hasAttribute("data-toggle")){const key=String(target.dataset.toggle);expanded.has(key)?expanded.delete(key):expanded.add(key);renderTopics()}
+  else if(target.hasAttribute("data-add-law")){expanded.add(String(target.dataset.addLaw));openLawModal(null,target.dataset.addLaw)}
+  else if(target.hasAttribute("data-edit-topic"))openTopicModal(byId(topics,target.dataset.editTopic))
+  else if(target.hasAttribute("data-del-topic"))deleteTopic(target.dataset.delTopic)
+  else if(target.hasAttribute("data-edit-law"))openLawModal(byId(laws,target.dataset.editLaw))
+  else if(target.hasAttribute("data-del-law"))deleteLaw(target.dataset.delLaw)
+})
+$("topicSearch").addEventListener("input",renderTopics)
+$("addTopicBtn").addEventListener("click",()=>openTopicModal(null))
+$("quickAddTopic").addEventListener("click",()=>{setPanel("topics");openTopicModal(null)})
+
+$("topicForm").addEventListener("submit",async event=>{
+  event.preventDefault()
+  const title=$("topicTitle").value.trim()
+  if(!title){toast("შეიყვანე თემის სახელი.");return}
+  if(!await requireAdmin())return
+  const id=$("topicId").value
+  const button=$("topicSaveBtn");button.disabled=true
+  try{
+    const result=id?await db.from("physics_topics").update({title}).eq("id",id).select("id"):await db.from("physics_topics").insert({title}).select("id")
+    if(result.error||!result.data||!result.data.length){console.error(result.error);toast("თემის შენახვა ვერ მოხერხდა.");return}
+    if(!id)expanded.add(String(result.data[0].id))
+    closeModal("topicModal")
+    toast(id?"თემის სახელი შეიცვალა.":"თემა წარმატებით დაემატა.")
+    await loadData()
+  }catch(err){console.error(err);toast("თემის შენახვა ვერ მოხერხდა.")}
+  finally{button.disabled=false}
+})
+
+$("lawForm").addEventListener("submit",async event=>{
+  event.preventDefault()
+  const topic=byId(topics,$("lawTopicId").value)
+  const id=$("lawId").value
+  const title=$("lawTitle").value.trim()
+  const ruleText=$("lawText").value.trim()
+  const formula=$("lawFormula").value.trim()
+  if(!topic){toast("თემა ვერ მოიძებნა. განაახლე გვერდი.");return}
+  if(!title||!ruleText){toast("შეავსე კანონის დასახელება და განმარტება.");return}
+  const orderRaw=$("lawOrder").value.trim()
+  let sortOrder
+  if(orderRaw===""){const existing=id?byId(laws,id):null;sortOrder=existing&&existing.sort_order!=null?existing.sort_order:nextOrder(topic.id)}
+  else{sortOrder=Number(orderRaw);if(!Number.isInteger(sortOrder)){toast("რიგითობა მთელი რიცხვი უნდა იყოს.");return}}
+  if(!await requireAdmin())return
+  const payload={title,rule_text:ruleText,formula:formula||null,sort_order:sortOrder}
+  const button=$("lawSaveBtn");button.disabled=true
+  try{
+    const result=id?await db.from("physics_laws").update(payload).eq("id",id).select("id"):await db.from("physics_laws").insert({...payload,topic_id:topic.id}).select("id")
+    if(result.error||!result.data||!result.data.length){console.error(result.error);toast("კანონის შენახვა ვერ მოხერხდა.");return}
+    expanded.add(String(topic.id))
+    closeModal("lawModal")
+    toast(id?"კანონი განახლდა.":"კანონი წარმატებით დაემატა.")
+    await loadData()
+  }catch(err){console.error(err);toast("კანონის შენახვა ვერ მოხერხდა.")}
+  finally{button.disabled=false}
+})
+
+/* ---------- ამოცანები (materials ცხრილი) ---------- */
+function resetForm(){$("materialForm").reset();$("editId").value="";$("formHeading").textContent="ახალი ამოცანის დამატება";$("saveBtn").textContent="ამოცანის შენახვა";$("cancelEdit").classList.add("hidden")}
+function renderAdminList(){const search=$("adminSearch").value.trim().toLowerCase();const items=problemsList();const filtered=items.filter(item=>[item.title,item.topic,item.content,item.book_name,item.problem_number].join(" ").toLowerCase().includes(search));if(!filtered.length){$("adminList").innerHTML='<div class="empty">'+(items.length?"შესაბამისი ამოცანა ვერ მოიძებნა.":"ჯერ ამოცანა არ დამატებულა.")+'</div>';return}$("adminList").innerHTML=filtered.map(item=>`<article class="item-row"><div class="item-info"><b>${escapeHTML(item.title)}</b><small>ამოცანა · ${escapeHTML(item.topic||"ზოგადი")}${item.book_name?" · "+escapeHTML(item.book_name):""}${item.problem_number?" · №"+escapeHTML(cleanNumber(item.problem_number)):""}</small></div><div class="item-actions"><button class="small-btn" data-edit="${escapeHTML(item.id)}">რედაქტირება</button><button class="small-btn delete" data-delete="${escapeHTML(item.id)}">წაშლა</button></div></article>`).join("");document.querySelectorAll("[data-edit]").forEach(button=>button.addEventListener("click",()=>editMaterial(button.dataset.edit)));document.querySelectorAll("[data-delete]").forEach(button=>button.addEventListener("click",()=>deleteMaterial(button.dataset.delete)))}
+function editMaterial(id){const item=byId(materials,id);if(!item)return;$("editId").value=item.id;$("materialTopic").value=item.topic||"";$("materialTitle").value=item.title||"";$("materialContent").value=item.content||"";$("bookName").value=item.book_name||"";$("problemNumber").value=item.problem_number||"";$("materialSolution").value=item.solution||"";$("finalAnswer").value=item.final_answer||"";$("formHeading").textContent="ამოცანის რედაქტირება";$("saveBtn").textContent="ცვლილებების შენახვა";$("cancelEdit").classList.remove("hidden");setPanel("add");window.scrollTo({top:0,behavior:"smooth"})}
+async function deleteMaterial(id){if(!confirm("ნამდვილად გსურს ამ ამოცანის წაშლა?"))return;const {error}=await db.from("materials").delete().eq("id",id);if(error){console.error(error);toast("წაშლა ვერ მოხერხდა.");return}toast("ამოცანა წაიშალა.");await loadData()}
+
 $("loginForm").addEventListener("submit",async event=>{event.preventDefault();const button=$("loginButton");button.disabled=true;button.textContent="მიმდინარეობს შესვლა...";const {data,error}=await db.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});button.disabled=false;button.textContent="შესვლა";if(error){console.error(error);toast("შესვლა ვერ მოხერხდა. გადაამოწმე ელფოსტა და პაროლი.");return}const allowed=await checkAdmin();if(!allowed){await db.auth.signOut();toast("ამ ანგარიშს ადმინისტრატორის უფლება არ აქვს.");return}showAdmin(data.user);toast("ადმინისტრაციაში წარმატებით შეხვედი.")})
-$("materialForm").addEventListener("submit",async event=>{event.preventDefault();if(!await checkAdmin()){toast("ადმინისტრატორის უფლება ვერ დადასტურდა. ხელახლა შედი.");showLogin();return}const type=$("materialType").value;const payload={type,title:$("materialTitle").value.trim(),content:$("materialContent").value.trim(),topic:$("materialTopic").value.trim()||null,formula:type==="rule"?$("materialFormula").value.trim()||null:null,book_name:type==="problem"?$("bookName").value.trim()||null:null,problem_number:type==="problem"?$("problemNumber").value.trim()||null:null,solution:type==="problem"?$("materialSolution").value.trim()||null:null,final_answer:type==="problem"?$("finalAnswer").value.trim()||null:null};const id=$("editId").value;const query=id?db.from("materials").update(payload).eq("id",id):db.from("materials").insert(payload);const {error}=await query;if(error){console.error(error);toast("შენახვა ვერ მოხერხდა. გადაამოწმე ველები.");return}toast(id?"ცვლილებები შენახულია.":"მასალა წარმატებით დაემატა.");resetForm();await loadMaterials();setPanel("manage")})
+$("materialForm").addEventListener("submit",async event=>{event.preventDefault();if(!await checkAdmin()){toast("ადმინისტრატორის უფლება ვერ დადასტურდა. ხელახლა შედი.");showLogin();return}const payload={type:"problem",title:$("materialTitle").value.trim(),content:$("materialContent").value.trim(),topic:$("materialTopic").value.trim()||null,formula:null,book_name:$("bookName").value.trim()||null,problem_number:$("problemNumber").value.trim()||null,solution:$("materialSolution").value.trim()||null,final_answer:$("finalAnswer").value.trim()||null};const id=$("editId").value;const query=id?db.from("materials").update(payload).eq("id",id):db.from("materials").insert(payload);const {error}=await query;if(error){console.error(error);toast("შენახვა ვერ მოხერხდა. გადაამოწმე ველები.");return}toast(id?"ცვლილებები შენახულია.":"ამოცანა წარმატებით დაემატა.");resetForm();await loadData();setPanel("manage")})
 async function logout(){await db.auth.signOut();showLogin();toast("ანგარიშიდან გამოხვედი.")}
 document.querySelectorAll("[data-panel]").forEach(button=>button.addEventListener("click",()=>setPanel(button.dataset.panel)))
 document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>setPanel(button.dataset.go)))
-$("materialType").addEventListener("change",updateTypeFields)
+document.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>closeModal(button.dataset.close)))
+document.querySelectorAll(".modal-backdrop").forEach(backdrop=>backdrop.addEventListener("click",event=>{if(event.target===backdrop)closeModal(backdrop.id)}))
+document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeModal("topicModal");closeModal("lawModal")}})
 $("cancelEdit").addEventListener("click",resetForm)
 $("adminSearch").addEventListener("input",renderAdminList)
 $("sideLogout").addEventListener("click",logout)
 $("topLogout").addEventListener("click",logout)
 db.auth.onAuthStateChange((_event,session)=>{if(!session)showLogin()})
-async function init(){updateTypeFields();const {data}=await db.auth.getSession();if(!data.session){showLogin();return}const allowed=await checkAdmin();if(!allowed){await db.auth.signOut();showLogin();return}showAdmin(data.session.user)}
+async function init(){const {data}=await db.auth.getSession();if(!data.session){showLogin();return}const allowed=await checkAdmin();if(!allowed){await db.auth.signOut();showLogin();return}showAdmin(data.session.user)}
 init()
 </script>
 </body>
