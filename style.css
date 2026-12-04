@@ -221,7 +221,7 @@ h1,h2,h3{font-family:var(--font-head);color:var(--ink)}
 body.modal-open{overflow:hidden}
 .detail-meta{color:var(--muted);font-size:13px;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .detail-content,.answer-text{white-space:pre-wrap;line-height:1.9;color:var(--ink-2);font-size:15px;overflow-wrap:anywhere}
-.formula{margin:20px 0;padding:18px 20px;background:var(--accent-soft);border:1px solid var(--accent-line);border-left:4px solid var(--accent);border-radius:var(--r-md);color:var(--accent-ink);font:600 18px var(--font-num);overflow-wrap:anywhere}
+.formula{margin:20px 0;padding:18px 20px;background:var(--accent-soft);border:1px solid var(--accent-line);border-left:4px solid var(--accent);border-radius:var(--r-md);color:var(--accent-ink);font:600 18px var(--font-num);overflow-wrap:anywhere;white-space:pre-wrap}
 .answer-box{margin-top:22px;padding:20px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md)}
 .answer-box h3{font-size:16px;margin:0 0 12px;color:var(--ink)}
 .final-answer{margin-top:16px;padding:14px 16px;background:var(--teal-soft);border:1px solid var(--teal-line);border-radius:var(--r-sm);color:#b5f3e6;overflow-wrap:anywhere}
@@ -283,6 +283,36 @@ body.modal-open{overflow:hidden}
 .login-card p{margin:0 0 24px;color:var(--muted);font-size:14px;line-height:1.8}
 .notice{margin-top:18px;color:var(--muted);font-size:12px;line-height:1.7}
 
+/* ---------- 14. Topics & laws (index) ---------- */
+.topic-bar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm)}
+.back-btn{padding:9px 14px;font-size:14px}
+.crumbs{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.crumbs b{color:var(--ink);font-weight:600}
+.topic-intro{grid-column:1/-1;margin:6px 0 4px}
+.topic-intro h3{font-size:26px;line-height:1.4;margin:0 0 6px;overflow-wrap:anywhere}
+.topic-intro p{margin:0;color:var(--muted);font-size:14px}
+.material.is-topic{background:linear-gradient(180deg,var(--surface-2),var(--surface))}
+.material.is-law{border-left:3px solid var(--accent)}
+.material-foot .mono{font-family:var(--font-num);color:var(--accent-ink)}
+
+/* ---------- 15. Admin: topics & laws ---------- */
+.topic-list{display:grid;gap:12px}
+.topic-block{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;transition:border-color .2s}
+.topic-block:hover,.topic-block.open{border-color:var(--accent-line)}
+.topic-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px}
+.topic-toggle{display:flex;align-items:center;gap:12px;flex:1;min-width:0;border:0;background:transparent;color:inherit;text-align:left;padding:4px 0}
+.chev{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-ink);font-size:11px;transition:transform .2s}
+.topic-block.open .chev{transform:rotate(90deg)}
+.topic-name{min-width:0}
+.topic-name b{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.topic-name small{display:block;margin-top:2px;color:var(--muted);font-size:12px}
+.topic-actions{display:flex;flex:none;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.law-list{display:grid;gap:8px;padding:14px 14px 14px 52px;border-top:1px solid var(--line)}
+.law-row{background:var(--surface)}
+.law-empty{color:var(--muted);font-size:13px;padding:2px 0}
+.modal .actions{margin-top:8px}
+.hint{margin:-8px 0 16px;color:var(--muted);font-size:12px;line-height:1.6}
+
 /* =========================================================
    Responsive
    ========================================================= */
@@ -319,7 +349,7 @@ body.modal-open{overflow:hidden}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .layout{grid-template-columns:1fr;gap:14px}
   .sidebar{
-    position:sticky;top:72px;z-index:15;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px;
+    position:sticky;top:72px;z-index:15;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px;
     background:rgba(17,24,39,.95);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   }
@@ -401,6 +431,14 @@ body.modal-open{overflow:hidden}
   .login-wrap{min-height:calc(100dvh - 64px);padding:22px 0}
   .login-card{padding:24px 20px}
   .login-title{font-size:23px}
+  .sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .topic-bar{padding:14px}
+  .back-btn{width:100%}
+  .topic-intro h3{font-size:21px}
+  .topic-head{flex-direction:column;align-items:stretch;gap:10px;padding:12px}
+  .topic-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .topic-actions .small-btn{padding:8px 4px;min-height:40px}
+  .law-list{padding:12px}
   .toast{bottom:16px}
 }
 
