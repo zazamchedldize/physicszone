@@ -313,6 +313,37 @@ body.modal-open{overflow:hidden}
 .modal .actions{margin-top:8px}
 .hint{margin:-8px 0 16px;color:var(--muted);font-size:12px;line-height:1.6}
 
+/* ---------- 16. Formulas: rendering, preview & math keypad ---------- */
+.formula sup,.formula sub,.mk sup,.mk sub{font-size:.7em;line-height:0}
+.fx-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .25em;text-align:center;line-height:1.3}
+.fx-frac>span{display:block;min-width:.7em;padding:0 .3em}
+.fx-frac>span:first-child{padding-bottom:.12em;border-bottom:1.5px solid currentColor}
+.fx-frac>span:last-child{padding-top:.12em}
+.fx-root{white-space:nowrap}
+.fx-rad{display:inline-block;margin-left:.04em;padding:0 .18em;border-top:1.5px solid currentColor;line-height:1.15}
+.fx-vec{position:relative;display:inline-block}
+.fx-vec::before{content:"→";position:absolute;left:50%;top:-.7em;font-size:.7em;line-height:1;transform:translateX(-50%)}
+.modal.modal-wide{width:min(860px,100%)}
+#lawFormula{font-family:var(--font-num)}
+.field .hint{margin:0}
+.fx-preview{margin-top:4px}
+.fx-preview-label{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.fx-preview .formula{min-height:62px;margin:8px 0 0;display:flex;align-items:center;flex-wrap:wrap}
+.fx-empty{color:var(--muted);font:400 14px var(--font-body)}
+.mathpad{margin:6px 0 2px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.mp-tabs{display:flex;gap:4px;padding:6px;border-bottom:1px solid var(--line);overflow-x:auto}
+.mp-tab{flex:none;border:0;background:transparent;color:var(--muted);padding:8px 14px;border-radius:var(--r-sm);font-weight:600;font-size:13px;transition:background .2s,color .2s}
+.mp-tab:hover{color:var(--ink)}
+.mp-tab.active{background:var(--accent);color:#fff}
+.mp-body{display:grid;gap:14px;padding:12px;max-height:250px;overflow-y:auto}
+.mp-group-title{margin:0 0 7px;font-size:12px;font-weight:600;color:var(--muted)}
+.mp-keys{display:flex;flex-wrap:wrap;gap:6px}
+.mk{min-width:42px;height:42px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:var(--r-sm);font:500 18px var(--font-num);transition:border-color .15s,background .15s,color .15s,transform .1s}
+.mk:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+.mk:active{transform:scale(.94)}
+.mk.tpl{padding:0 14px;font-size:15px}
+.mp-util{display:flex;justify-content:flex-end;gap:8px;padding:8px 12px;border-top:1px solid var(--line)}
+
 /* =========================================================
    Responsive
    ========================================================= */
@@ -439,6 +470,9 @@ body.modal-open{overflow:hidden}
   .topic-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   .topic-actions .small-btn{padding:8px 4px;min-height:40px}
   .law-list{padding:12px}
+  .mk{min-width:40px;height:44px;padding:0 8px}
+  .mp-body{max-height:220px}
+  .fx-preview .formula{font-size:16px}
   .toast{bottom:16px}
 }
 
