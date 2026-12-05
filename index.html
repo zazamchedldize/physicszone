@@ -51,6 +51,76 @@ let materialsOk = true
 let loaded = false
 const $ = id => document.getElementById(id)
 const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g,char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]))
+/* ---------- ფორმულების ჩვენება (წილადი, ფესვი, ხარისხი, ინდექსი, ვექტორი) ---------- */
+const FX_SEP = "\\s=+\\-−×·÷±∓*<>≈≠≤≥≡∝,;"
+const FX_TOKEN_END = new RegExp("[^"+FX_SEP+"]+$")
+const FX_TOKEN_START = new RegExp("^[^"+FX_SEP+"]+")
+const FX_SUP = {"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","+":"⁺","-":"⁻","−":"⁻","=":"⁼","(":"⁽",")":"⁾","n":"ⁿ","i":"ⁱ"}
+const FX_SUB = {"0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉","+":"₊","-":"₋","−":"₋","=":"₌","(":"₍",")":"₎","a":"ₐ","e":"ₑ","h":"ₕ","i":"ᵢ","j":"ⱼ","k":"ₖ","l":"ₗ","m":"ₘ","n":"ₙ","o":"ₒ","p":"ₚ","r":"ᵣ","s":"ₛ","t":"ₜ","u":"ᵤ","v":"ᵥ","x":"ₓ"}
+function fxMatch(s,i){let d=0;for(let j=i;j<s.length;j++){if(s[j]==="(")d++;else if(s[j]===")"){d--;if(d===0)return j}}return -1}
+function fxParse(s){
+  const nodes=[];let buf="";let i=0
+  const flush=()=>{if(buf){nodes.push({t:"text",v:buf});buf=""}}
+  const opens=[["^(","sup"],["_(","sub"],["√(","root"],["vec(","vec"]]
+  while(i<s.length){
+    const hit=opens.find(o=>s.startsWith(o[0],i))
+    if(hit){const open=i+hit[0].length-1;const close=fxMatch(s,open);if(close>-1){flush();nodes.push({t:hit[1],v:s.slice(open+1,close)});i=close+1;continue}}
+    if(s[i]==="("){const close=fxMatch(s,i);if(close>-1){flush();nodes.push({t:"paren",v:s.slice(i+1,close)});i=close+1;continue}}
+    if(s[i]==="⁄"){flush();nodes.push({t:"slash"});i++;continue}
+    buf+=s[i];i++
+  }
+  flush();return nodes
+}
+function fxFractions(list){
+  let nodes=list.slice(),k
+  while((k=nodes.findIndex(n=>n.t==="slash"))>-1){
+    const left=[];let a=k-1;let keep=[]
+    while(a>=0&&(nodes[a].t==="sup"||nodes[a].t==="sub")){left.unshift(nodes[a]);a--}
+    if(a>=0){
+      const n=nodes[a]
+      if(n.t==="text"){
+        const m=n.v.match(FX_TOKEN_END)
+        if(m){left.unshift({t:"text",v:m[0]});const rest=n.v.slice(0,n.v.length-m[0].length);if(rest)keep=[{t:"text",v:rest}];a--}
+      }else{left.unshift(n.t==="paren"&&!left.length?{t:"group",v:n.v}:n);a--}
+    }
+    const head=nodes.slice(0,a+1)
+    const right=[];let pre=[];let c=k+1
+    const n=nodes[c]
+    if(n){
+      if(n.t==="text"){const m=n.v.match(FX_TOKEN_START);if(m){right.push({t:"text",v:m[0]});const rest=n.v.slice(m[0].length);if(rest)pre=[{t:"text",v:rest}];c++}}
+      else if(n.t==="paren"){right.push({t:"group",v:n.v});c++}
+      else if(n.t!=="slash"){right.push(n);c++}
+      if(right.length&&!pre.length){while(nodes[c]&&(nodes[c].t==="sup"||nodes[c].t==="sub")){right.push(nodes[c]);c++}}
+    }
+    nodes=[...head,...keep,{t:"frac",n:left,d:right},...pre,...nodes.slice(c)]
+  }
+  return nodes
+}
+function fxScript(v,sup){const map=sup?FX_SUP:FX_SUB;const chars=[...v];return chars.length&&chars.every(c=>c in map)?chars.map(c=>map[c]).join(""):(sup?"^(":"_(")+v+")"}
+function fxNode(n,html){
+  const inner=v=>fxRender(fxParse(v),html)
+  const part=ops=>ops.map(o=>fxNode(o,html)).join("")
+  switch(n.t){
+    case "text":return html?escapeHTML(n.v):n.v
+    case "group":return inner(n.v)
+    case "paren":return "("+inner(n.v)+")"
+    case "sup":return html?`<sup>${inner(n.v)}</sup>`:fxScript(inner(n.v),true)
+    case "sub":return html?`<sub>${inner(n.v)}</sub>`:fxScript(inner(n.v),false)
+    case "root":return html?`<span class="fx-root">√<span class="fx-rad">${inner(n.v)}</span></span>`:`√(${inner(n.v)})`
+    case "vec":return html?`<span class="fx-vec">${inner(n.v)}</span>`:inner(n.v)
+    case "frac":{
+      const top=part(n.n),bottom=part(n.d)
+      if(html)return `<span class="fx-frac"><span>${top}</span><span>${bottom}</span></span>`
+      const wrap=x=>/^[^\s+\-−×·÷±∓=]+$/.test(x)?x:"("+x+")"
+      return wrap(top)+"/"+wrap(bottom)
+    }
+    default:return ""
+  }
+}
+function fxRender(nodes,html){return fxFractions(nodes).map(n=>fxNode(n,html)).join("")}
+const renderFormula = src => fxRender(fxParse(String(src ?? "")),true)
+const plainFormula = src => fxRender(fxParse(String(src ?? "")),false)
+
 const byId = (list,id) => list.find(item => String(item.id) === String(id))
 const lawsOf = topicId => laws.filter(law => String(law.topic_id) === String(topicId))
 const problemsList = () => materials.filter(item => item.type === "problem")
@@ -108,7 +178,7 @@ function topicCard(topic){
 
 function lawCard(law,showTopic = true){
   const topic = byId(topics,law.topic_id)
-  return `<article class="material is-law"><div class="material-top"><span class="tag">ფიზიკის კანონი</span><span class="topic-label">${showTopic ? escapeHTML(topic ? topic.title : "") : ""}</span></div><h3>${escapeHTML(law.title)}</h3><p>${escapeHTML(law.rule_text)}</p><div class="material-foot"><span class="mono">${escapeHTML(law.formula || "")}</span><button class="text-btn" type="button" data-view-law="${escapeHTML(law.id)}">გახსნა ↗</button></div></article>`
+  return `<article class="material is-law"><div class="material-top"><span class="tag">ფიზიკის კანონი</span><span class="topic-label">${showTopic ? escapeHTML(topic ? topic.title : "") : ""}</span></div><h3>${escapeHTML(law.title)}</h3><p>${escapeHTML(law.rule_text)}</p><div class="material-foot"><span class="mono">${escapeHTML(plainFormula(law.formula || ""))}</span><button class="text-btn" type="button" data-view-law="${escapeHTML(law.id)}">გახსნა ↗</button></div></article>`
 }
 
 function problemCard(item){
@@ -175,7 +245,7 @@ function showDetails(id){
   $("detailTitle").textContent = item.title
   let html = `<div class="detail-meta">ამოცანა${item.topic?" · "+escapeHTML(item.topic):""}${item.book_name?" · "+escapeHTML(item.book_name):""}${item.problem_number?" · №"+escapeHTML(cleanNumber(item.problem_number)):""}</div>`
   html += `<div class="detail-content">${escapeHTML(item.content)}</div>`
-  if(item.formula)html += `<div class="formula">${escapeHTML(item.formula)}</div>`
+  if(item.formula)html += `<div class="formula">${renderFormula(item.formula)}</div>`
   if(item.solution||item.final_answer){
     html += `<button class="primary reveal-btn" id="revealAnswerBtn" type="button">პასუხის ნახვა</button><div class="answer-box hidden" id="revealedAnswer"><h3>ამონახსნი და პასუხი</h3>${item.solution?`<div class="answer-text">${escapeHTML(item.solution)}</div>`:""}${item.final_answer?`<div class="final-answer"><b>საბოლოო პასუხი:</b> ${escapeHTML(item.final_answer)}</div>`:""}</div>`
   }
@@ -192,7 +262,7 @@ function showLawDetails(id){
   $("detailTitle").textContent = law.title
   let html = `<div class="detail-meta">ფიზიკის კანონი${topic?" · "+escapeHTML(topic.title):""}</div>`
   html += `<div class="detail-content">${escapeHTML(law.rule_text)}</div>`
-  if(law.formula)html += `<div class="formula">${escapeHTML(law.formula)}</div>`
+  if(law.formula)html += `<div class="formula">${renderFormula(law.formula)}</div>`
   const inThisTopic = topic && String(openTopicId) === String(topic.id)
   if(topic && !inThisTopic)html += `<button class="secondary reveal-btn" id="goTopicBtn" type="button">← თემის ყველა კანონი</button>`
   $("detailBody").innerHTML = html
